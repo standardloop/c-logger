@@ -50,13 +50,15 @@ int main(void)
 
 ```sh
 task: Available tasks for this project:
-* default      Show all avaiable tasks.
+* default               Show all avaiable tasks.
 * release
 * test
 * test:build
 * test:run
 * clean
 * fmt
+* lint
+* gen:compilecommands   Generates compile_commands.json
 * docs
 ```
 

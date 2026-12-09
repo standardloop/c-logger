@@ -61,3 +61,4 @@ logger
 .task
 doxygen
 test
+compile_commands.json

@@ -15,7 +15,7 @@ typedef struct
     struct LoggerOptions options;
 } Logger;
 
-static Logger logger = {.options = {.log_level = TRACE,
+static Logger LOGGER = {.options = {.log_level = TRACE,
                                     .log_type = STANDARD_FMT,
                                     .timestamp = true,
                                     .flush = true,
@@ -52,12 +52,12 @@ static char *logTypeToString(enum LogType);
 extern void InitLogger(struct LoggerOptions options)
 {
     SetLogLevel(options.log_level);
-    logger.options.log_type = options.log_type;
-    logger.options.timestamp = options.timestamp;
-    logger.options.flush = options.flush;
-    logger.options.newline = options.newline;
-    logger.options.color = options.color;
-    logger.options.display_level = options.display_level;
+    LOGGER.options.log_type = options.log_type;
+    LOGGER.options.timestamp = options.timestamp;
+    LOGGER.options.flush = options.flush;
+    LOGGER.options.newline = options.newline;
+    LOGGER.options.color = options.color;
+    LOGGER.options.display_level = options.display_level;
 }
 
 extern void InitLoggerEasy(enum LogLevel level)
@@ -76,15 +76,15 @@ extern void InitLoggerEasy(enum LogLevel level)
 
 extern void PrintLoggerConfig(void)
 {
-    printf("Level: %s\n", LogLevelToString(logger.options.log_level));
-    printf("Type: %s\n", logTypeToString(logger.options.log_type));
+    printf("Level: %s\n", LogLevelToString(LOGGER.options.log_level));
+    printf("Type: %s\n", logTypeToString(LOGGER.options.log_type));
     printf("Timestamp enabled: %s\n",
-           logger.options.timestamp ? "TRUE" : "FALSE");
-    printf("Flush enabled: %s\n", logger.options.flush ? "TRUE" : "FALSE");
-    printf("Newline enabled: %s\n", logger.options.newline ? "TRUE" : "FALSE");
-    printf("Color enabled: %s\n", logger.options.color ? "TRUE" : "FALSE");
+           LOGGER.options.timestamp ? "TRUE" : "FALSE");
+    printf("Flush enabled: %s\n", LOGGER.options.flush ? "TRUE" : "FALSE");
+    printf("Newline enabled: %s\n", LOGGER.options.newline ? "TRUE" : "FALSE");
+    printf("Color enabled: %s\n", LOGGER.options.color ? "TRUE" : "FALSE");
     printf("Print Level: %s\n",
-           logger.options.display_level ? "TRUE" : "FALSE");
+           LOGGER.options.display_level ? "TRUE" : "FALSE");
 }
 
 static char *logTypeToString(enum LogType type)
@@ -136,12 +136,12 @@ extern enum LogLevel StringToLogLevel(const char *input_str)
 
 extern void SetLogLevel(enum LogLevel level)
 {
-    logger.options.log_level = level;
+    LOGGER.options.log_level = level;
 }
 
 extern enum LogLevel GetLogLevel()
 {
-    return logger.options.log_level;
+    return LOGGER.options.log_level;
 }
 
 static enum logColor logLevelToColor(enum LogLevel level)
@@ -218,29 +218,29 @@ extern void Log(enum LogLevel level, const char *message, ...)
     // memset(buff, '\0', sizeof(buff));
     // setvbuf(stdout, buff, _IOFBF, 1024);
 
-    if (level > logger.options.log_level)
+    if (level > LOGGER.options.log_level)
     {
         return;
     }
 
     const char *ll_string = LogLevelToString(level);
 
-    if (logger.options.color)
+    if (LOGGER.options.color)
     {
         fprintf(stderr, "%s", logColorToANSICode(logLevelToColor(level)));
     }
 
     // print log level
-    if (logger.options.log_type == STANDARD_FMT)
+    if (LOGGER.options.log_type == STANDARD_FMT)
     {
-        if (logger.options.display_level)
+        if (LOGGER.options.display_level)
         {
             fprintf(stderr, "[%s] ", ll_string);
         }
     }
-    else if (logger.options.log_type == JSON_FMT)
+    else if (LOGGER.options.log_type == JSON_FMT)
     {
-        if (logger.options.display_level)
+        if (LOGGER.options.display_level)
         {
             fprintf(stderr, "{\"level\": \"%s\", ", ll_string);
         }
@@ -251,7 +251,7 @@ extern void Log(enum LogLevel level, const char *message, ...)
     }
 
     // print timestamp
-    if (logger.options.timestamp)
+    if (LOGGER.options.timestamp)
     {
         time_t rawtime;
         struct tm *time_info;
@@ -260,17 +260,17 @@ extern void Log(enum LogLevel level, const char *message, ...)
         time(&rawtime);
         time_info = localtime(&rawtime);
         strftime(timestamp, sizeof(timestamp), "%Y-%m-%d %H:%M:%S", time_info);
-        if (logger.options.log_type == STANDARD_FMT)
+        if (LOGGER.options.log_type == STANDARD_FMT)
         {
             fprintf(stderr, "[%s] ", timestamp);
         }
-        else if (logger.options.log_type == JSON_FMT)
+        else if (LOGGER.options.log_type == JSON_FMT)
         {
             fprintf(stderr, "\"timestamp\": \"%s\", ", timestamp);
         }
     }
 
-    if (logger.options.log_type == JSON_FMT)
+    if (LOGGER.options.log_type == JSON_FMT)
     {
         fprintf(stderr, "\"message\": \"");
     }
@@ -279,24 +279,24 @@ extern void Log(enum LogLevel level, const char *message, ...)
     vfprintf(stderr, message, args);
     va_end(args);
 
-    if (logger.options.log_type == JSON_FMT)
+    if (LOGGER.options.log_type == JSON_FMT)
     {
         fprintf(stderr, "\"}");
     }
 
     // print newline
-    if (logger.options.newline)
+    if (LOGGER.options.newline)
     {
         fprintf(stderr, "\n");
     }
 
-    if (logger.options.color)
+    if (LOGGER.options.color)
     {
         fprintf(stderr, "%s", ANSI_COLOR_RESET);
     }
 
     // flush, TODO research buffer
-    if (logger.options.flush)
+    if (LOGGER.options.flush)
     {
         fflush(stderr);
     }
