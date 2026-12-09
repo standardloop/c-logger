@@ -1,10 +1,10 @@
 ---
 version: "3"
 
-silent: true
+silent: false
 
 includes:
-  c: https://raw.githubusercontent.com/standardloop/taskfiles/refs/heads/main/c.yml #../taskfiles/c.yml
+  c: '{{ if eq .CI "true" }}https://raw.githubusercontent.com/standardloop/taskfiles/refs/heads/main/c.yml{{ else }}../taskfiles/c.yml{{ end }}'
 
 vars:
   SOURCE_FILES:
@@ -17,9 +17,8 @@ vars:
 tasks:
   default:
     silent: true
-    desc: "Show all avaiable tasks."
     cmds:
-      - task --list-all
+      - task: test:build
 
   # GH_RELEASE_VERSION is set by CI
   release:

@@ -47,10 +47,10 @@ How log outputs should look, standard or JSON.
 
 ---
 
-### InitLogger
+### LoggerInit
 
 ```cpp
-void InitLogger(struct LoggerOptions options)
+void LoggerInit(struct LoggerOptions options)
 ```
 
 Initializes the Logger.
@@ -63,10 +63,10 @@ Initializes the Logger.
 
 ---
 
-### InitLoggerEasy
+### LoggerInitEasy
 
 ```cpp
-void InitLoggerEasy(enum LogLevel level)
+void LoggerInitEasy(enum LogLevel level)
 ```
 
 Initializes the Logger the easy way — more defaults.
@@ -79,10 +79,10 @@ Initializes the Logger the easy way — more defaults.
 
 ---
 
-### PrintLoggerConfig
+### LoggerConfigPrint
 
 ```cpp
-void PrintLoggerConfig(void)
+void LoggerConfigPrint(void)
 ```
 
 Pretty prints the current logger config.
@@ -158,10 +158,10 @@ The log level as an enum value.
 
 ---
 
-### GetLogLevel
+### LoggerLogLevelGet
 
 ```cpp
-enum LogLevel GetLogLevel()
+enum LogLevel LoggerLogLevelGet()
 ```
 
 Gets the current log level.

@@ -38,7 +38,7 @@ It supports:
 
 int main(void)
 {
-    InitLoggerEasy(StringToLogLevel("TRACE"));
+    LoggerInitEasy(StringToLogLevel("TRACE"));
     Log(TRACE, "hello %s", "world");
     return EXIT_SUCCESS;
 }
@@ -50,7 +50,7 @@ int main(void)
 
 ```sh
 task: Available tasks for this project:
-* default               Show all avaiable tasks.
+* default
 * release
 * test
 * test:build

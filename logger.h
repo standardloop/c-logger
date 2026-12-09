@@ -73,18 +73,18 @@ struct LoggerOptions
  * @brief Initializes the Logger.
  * @param options The LoggerOptions.
  */
-extern void InitLogger(struct LoggerOptions options);
+extern void LoggerInit(struct LoggerOptions options);
 
 /**
  * @brief Initializes the Logger the easy way — more defaults.
  * @param level The log level from the LogLevel enum.
  */
-extern void InitLoggerEasy(enum LogLevel level);
+extern void LoggerInitEasy(enum LogLevel level);
 
 /**
  * @brief Pretty prints the current logger config
  */
-extern void PrintLoggerConfig(void);
+extern void LoggerConfigPrint(void);
 
 /**
  * @brief The most important function of this library - Logs a message.
@@ -118,7 +118,7 @@ extern enum LogLevel StringToLogLevel(const char *input_str);
  * @brief Gets the current log level.
  * @return The current log level as an enum value.
  */
-extern enum LogLevel GetLogLevel();
+extern enum LogLevel LoggerLogLevelGet();
 
 /**
  * @brief Converts and returns a log level enum value as a string.

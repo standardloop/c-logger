@@ -49,7 +49,7 @@ static char *logTypeToString(enum LogType);
 
 // log colors - END
 
-extern void InitLogger(struct LoggerOptions options)
+extern void LoggerInit(struct LoggerOptions options)
 {
     SetLogLevel(options.log_level);
     LOGGER.options.log_type = options.log_type;
@@ -60,7 +60,7 @@ extern void InitLogger(struct LoggerOptions options)
     LOGGER.options.display_level = options.display_level;
 }
 
-extern void InitLoggerEasy(enum LogLevel level)
+extern void LoggerInitEasy(enum LogLevel level)
 {
     // all default except for level
 
@@ -71,10 +71,10 @@ extern void InitLoggerEasy(enum LogLevel level)
                                     .newline = true,
                                     .color = true,
                                     .display_level = true};
-    InitLogger(options);
+    LoggerInit(options);
 }
 
-extern void PrintLoggerConfig(void)
+extern void LoggerConfigPrint(void)
 {
     printf("Level: %s\n", LogLevelToString(LOGGER.options.log_level));
     printf("Type: %s\n", logTypeToString(LOGGER.options.log_type));
@@ -139,7 +139,7 @@ extern void SetLogLevel(enum LogLevel level)
     LOGGER.options.log_level = level;
 }
 
-extern enum LogLevel GetLogLevel()
+extern enum LogLevel LoggerLogLevelGet()
 {
     return LOGGER.options.log_level;
 }
@@ -213,6 +213,7 @@ extern char *LogLevelToString(enum LogLevel level)
 
 extern void Log(enum LogLevel level, const char *message, ...)
 {
+    flockfile(stderr);
     // FIXMELog configuration
     // char buff[1024];
     // memset(buff, '\0', sizeof(buff));
@@ -220,6 +221,7 @@ extern void Log(enum LogLevel level, const char *message, ...)
 
     if (level > LOGGER.options.log_level)
     {
+        funlockfile(stderr);
         return;
     }
 
@@ -303,10 +305,13 @@ extern void Log(enum LogLevel level, const char *message, ...)
 
     if (level == PANIC)
     {
+        funlockfile(stderr);
         abort();
     }
     else if (level == FATAL)
     {
+        funlockfile(stderr);
         exit(EXIT_FAILURE);
     }
+    funlockfile(stderr);
 }
